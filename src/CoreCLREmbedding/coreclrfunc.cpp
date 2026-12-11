@@ -99,8 +99,12 @@ v8::Local<v8::Value> CoreClrFunc::Call(v8::Local<v8::Value> payload, v8::Local<v
 	CoreClrEmbedding::CallClrFunc(functionHandle, marshalData, payloadType, &taskState, &result, &resultType);
 	DBG("CoreClrFunc::Call - CoreClrEmbedding::CallClrFunc() returned a task state of %d", taskState);
 
+	// Free allocated memory
+	// Disabling freeing data on NIX and Electron versions higher than 43 due to unknown bug
+#if (!defined(EDGE_PLATFORM_NIX) || (defined(V8_MAJOR_VERSION) && V8_MAJOR_VERSION < 15))
 	DBG("CoreClrFunc::Call - Freeing the data marshalled to the CLR");
 	FreeMarshalData(marshalData, payloadType);
+#endif
 
 	if (taskState == TaskStatusRanToCompletion || taskState == TaskStatusFaulted)
 	{

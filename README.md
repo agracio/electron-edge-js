@@ -23,11 +23,8 @@
 When using Electron version that is not pre-compiled `electron-edge-js` binaries will be compiled during `npm install` using `node-gyp`.
 - Linux will always compile `electron-edge-js` binaries during `npm install` using `node-gyp`.
 
-> [!WARNING] 
-> - Currently `electron-edge-js` on Linux does not support **Electron 43** and above due to unknown bug.  
-
 > [!NOTE] 
-> - Versions prior to **Electron 40** are not supported.
+> - Versions prior to **Electron 40** are not supported due to `npm install electron: ` bug.
 
 -----
 
@@ -57,7 +54,7 @@ On Linux  `npm install` will compile binaries with correct Electron headers for 
 
 | Electron    | x64                | arm64              |
 | ----------- | ------------------ | ------------------ |
-| 40.x - 42.x | :heavy_check_mark: | :heavy_check_mark: |
+| 40.x - 45.x | :heavy_check_mark: | :heavy_check_mark: |
 
 Other Linux architectures might work but have not been tested.
 

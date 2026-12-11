@@ -106,8 +106,13 @@ void CoreClrNodejsFuncInvokeContext::InvokeCallback(void* data)
 
 	DBG("CoreClrNodejsFuncInvokeContext::InvokeCallback - Calling JavaScript function");
 	Nan::Call(Nan::New(*(context->FunctionContext->Func)), Nan::GetCurrentContext()->Global(), 2, argv);
+
 	// Free allocated memory
+	// Disabling freeing data on NIX and Electron versions higher than 43 due to unknown bug
+#if (!defined(EDGE_PLATFORM_NIX) || (defined(V8_MAJOR_VERSION) && V8_MAJOR_VERSION < 15))
+	DBG("CoreClrFunc::FreeMarshalData - Freeing the data marshalled to the CLR");
 	CoreClrFunc::FreeMarshalData(context->Payload, context->PayloadType);
+#endif
 	DBG("CoreClrNodejsFuncInvokeContext::InvokeCallback - Called JavaScript function");
 
 	if (tryCatch.HasCaught())
