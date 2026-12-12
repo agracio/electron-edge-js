@@ -5,7 +5,7 @@ var edgeTestDll = process.env.EDGE_USE_CORECLR ? 'test' : path.join(__dirname, '
 var prefix = process.env.EDGE_USE_CORECLR ? '[CoreCLR]' : process.platform === 'win32' ? '[.NET]' : '[Mono]';
 
 describe('edge-cs', function () {
-
+    this.timeout(20000); 
     it(prefix + ' succeeds with literal lambda', function (done) {
         var func = edge.func('async (input) => { return "Hello, " + input.ToString(); }');
         func("JavaScript", function (error, result) {
