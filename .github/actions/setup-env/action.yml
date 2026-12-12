@@ -86,7 +86,7 @@ runs:
         dotnet-version: '11.0.x' # SDK Version to use; x will use the latest version of the 11.0 channel
         
     - name: Setup Mono
-      if: runner.os == 'macOS'
+      if: runner.os == 'macOS' && runner.arch == 'arm64'
       shell: bash
       run: |
         brew install mono --overwrite

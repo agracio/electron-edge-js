@@ -115,8 +115,12 @@ jobs:
           fail: true
           ignore_case: true
 
-      - name: Run .NET 4.5/Mono tests
-        shell: bash
+      - if: runner.os == 'Windows'
+        name: Run .NET 4.5
+        run: node tools/test.js CI
+
+      - if: runner.os == 'macOS' && runner.arch == 'arm64'
+        name: Run Mono tests
         run: node tools/test.js CI
 
       - name: "Run .net core tests"
